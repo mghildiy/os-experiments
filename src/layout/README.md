@@ -1,15 +1,15 @@
 # Objectives:
 
-How structs map to memory
-
-How arrays map to cache lines
-
-How ordering of fields affects performance
-
-How access patterns interact with CPU prefetchers
-
+cache lines
+cache misses
+page
+virtual memory, address
+page tables
+tlm
+mmu
+prefetchers
 Pointer chasing cost
-
+buffer pool
 Understand how the physical arrangement of data in memory affects performance in database-like workloads.
 
 
