@@ -5,6 +5,16 @@ struct Record {
     id: u32,
     val1: i32,
     val2: i16,
+    dummy1: i16,
+    dummy2: i16,
+    dummy3: i32,
+    dummy4: i32,
+    dummy5: i32,
+    dummy6: i32,
+    dummy7: i32,
+    dummy8: i64,
+    dummy9: i64,
+    dummy10: i64,
 }
 
 fn create_row_data() -> Vec<Record> {
@@ -14,7 +24,17 @@ fn create_row_data() -> Vec<Record> {
         let record = Record {
             id: i+100,
             val1: random_generator.random_range(-10000..=10000),
-            val2: random_generator.random_range(-1000..=1000)
+            val2: random_generator.random_range(-1000..=1000),
+            dummy1: random_generator.random_range(-1000..=1000),
+            dummy2: random_generator.random_range(-1000..=1000),
+            dummy3: random_generator.random_range(-1000..=1000),
+            dummy4: random_generator.random_range(-1000..=1000),
+            dummy5: random_generator.random_range(-1000..=1000),
+            dummy6: random_generator.random_range(-1000..=1000),
+            dummy7: random_generator.random_range(-1000..=1000),
+            dummy8: random_generator.random_range(-1000..=1000),
+            dummy9: random_generator.random_range(-1000..=1000),
+            dummy10: random_generator.random_range(-1000..=1000),
         };
         records.push(record);
     }
@@ -52,8 +72,7 @@ fn scan_borrowed_row_data(records: &Vec<Record>, look_for: i32) -> u32 {
             count += 1;
         }
     }
-
-    return count
+    count
 }
 
 fn scan_col_data(vals: Vec<i32>, look_for: i32) -> u32 {
@@ -63,7 +82,7 @@ fn scan_col_data(vals: Vec<i32>, look_for: i32) -> u32 {
             count += 1;
         }
     }
-    return count;
+    count
 }
 
 fn scan_borrowed_col_data(vals: &Vec<i32>, look_for: i32) -> u32 {
@@ -73,7 +92,7 @@ fn scan_borrowed_col_data(vals: &Vec<i32>, look_for: i32) -> u32 {
             count += 1;
         }
     }
-    return count;
+    count
 }
 
 pub fn run() {
